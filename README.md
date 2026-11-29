@@ -1,3 +1,5 @@
+<img src="icon.svg" alt="" width="96" align="right">
+
 # dj-spellbook
 
 [![CI](https://git.stormdevelopments.ca/official-public/dj-spellbook/actions/workflows/test.yml/badge.svg)](https://git.stormdevelopments.ca/official-public/dj-spellbook/actions)
