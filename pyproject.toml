@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dj-spellbook"
+version = "0.1.0"
+description = "Renders markdown that contains SpellBlocks into HTML, inside a Django project."
+readme = "README.md"
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = ["django>=5.2", "spellbook-engine>=0.1.1,<0.2", "markdown-it-py>=4.0"]
+keywords = ["django", "markdown", "spellbook", "spellblocks"]
+classifiers = [
+    "Framework :: Django",
+    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://git.stormdevelopments.ca/official-public/dj-spellbook"
+
+[project.optional-dependencies]
+dev = ["ruff==0.17.6", "mypy>=1.13,<3.0"]
+
+[tool.setuptools.packages.find]
+include = ["dj_spellbook*"]
+
+[tool.setuptools.package-data]
+dj_spellbook = ["py.typed", "templates/dj_spellbook/*.html", "static/dj_spellbook/*.css"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N", "RUF"]
+
+[tool.mypy]
+strict = true
+
+[[tool.mypy.overrides]]
+module = "django.*"
+ignore_missing_imports = true

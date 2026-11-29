@@ -2,7 +2,7 @@
 # whatever `python` is (CI installs into the image's own).
 PY ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python)
 
-.PHONY: gates format lint types test
+.PHONY: gates format lint types test dist
 
 # What CI runs, one target per step, in the order they red.
 gates: format lint types test
@@ -18,3 +18,16 @@ types: ## mypy, strict
 
 test: ## The package's own tests, on in-memory SQLite
 	$(PY) -m django test --settings tests.settings
+
+# What gets uploaded. The wheel is built from the source archive; each is installed
+# alone into a fresh venv and the tests run from a copy, away from the repo's
+# package. A stale egg-info would hand setuptools the old file list, so it goes first.
+dist: ## Build the wheel and the source archive into dist/ and test an install of each
+	rm -rf dist build dj_spellbook.egg-info && uv build -q -o dist
+	for built in dist/*.whl dist/*.tar.gz; do \
+		echo "testing $$built"; rm -rf dist/check && mkdir dist/check \
+		&& cp -r tests README.md pyproject.toml dist/check && uv venv -q dist/check/.venv \
+		&& uv pip install -q -p dist/check/.venv/bin/python "$$built" \
+		&& (cd dist/check && .venv/bin/python -m django test --settings tests.settings tests tests.installed) \
+		|| exit 1; \
+	done; rm -rf dist/check
