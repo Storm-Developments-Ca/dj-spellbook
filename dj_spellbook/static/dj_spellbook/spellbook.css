@@ -1,0 +1,53 @@
+/* dj-spellbook: the built-in SpellBlocks. Override the variables, or these rules, in your own CSS. */
+:root {
+  --spell-radius: 6px;
+  --spell-gap: 1rem;
+  --spell-border: #d0d4da;
+  --spell-surface: #f7f8fa;
+  --spell-info: #2f6fb3;
+  --spell-warning: #b7791f;
+  --spell-success: #2f855a;
+  --spell-danger: #c53030;
+}
+
+.spell-callout {
+  margin: var(--spell-gap) 0;
+  padding: 0.75rem var(--spell-gap);
+  border-left: 4px solid var(--spell-accent, var(--spell-info));
+  border-radius: var(--spell-radius);
+  background: var(--spell-surface);
+}
+.spell-callout--info { --spell-accent: var(--spell-info); }
+.spell-callout--warning { --spell-accent: var(--spell-warning); }
+.spell-callout--success { --spell-accent: var(--spell-success); }
+.spell-callout--danger { --spell-accent: var(--spell-danger); }
+.spell-callout-body > :first-child { margin-top: 0; }
+.spell-callout-body > :last-child { margin-bottom: 0; }
+
+.spell-card {
+  margin: var(--spell-gap) 0;
+  border: 1px solid var(--spell-border);
+  border-radius: var(--spell-radius);
+  overflow: hidden;
+}
+.spell-card-head,
+.spell-card-foot {
+  padding: 0.5rem var(--spell-gap);
+  background: var(--spell-surface);
+}
+.spell-card-head { border-bottom: 1px solid var(--spell-border); font-weight: 600; }
+.spell-card-foot { border-top: 1px solid var(--spell-border); font-size: 0.9em; }
+.spell-card-body { padding: 0 var(--spell-gap); }
+
+.spell-accordion {
+  margin: var(--spell-gap) 0;
+  border: 1px solid var(--spell-border);
+  border-radius: var(--spell-radius);
+}
+.spell-accordion-summary {
+  padding: 0.5rem var(--spell-gap);
+  cursor: pointer;
+  font-weight: 600;
+}
+.spell-accordion[open] > .spell-accordion-summary { border-bottom: 1px solid var(--spell-border); }
+.spell-accordion-body { padding: 0 var(--spell-gap); }

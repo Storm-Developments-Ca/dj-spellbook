@@ -1,0 +1,6 @@
+<article class="spell-card{% if class %} {{ class }}{% endif %}"{% if id %} id="{{ id }}"{% endif %}>
+{% if title %}<header class="spell-card-head">{{ title }}</header>
+{% endif %}<div class="spell-card-body">
+{{ content }}</div>
+{% if footer %}<footer class="spell-card-foot">{{ footer }}</footer>
+{% endif %}</article>
