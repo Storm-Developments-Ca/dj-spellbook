@@ -10,8 +10,9 @@ from dj_spellbook.block import BasicSpellBlock
 from dj_spellbook.refusal import SpellbookRefusal
 from dj_spellbook.registry import BlockClass, SpellBlockRegistry
 
-# CommonMark plus tables, raw HTML passing through: a document is trusted.
-_markdown = MarkdownIt("commonmark").enable("table")
+# CommonMark plus tables. A new line is a line break, as an author expects.
+# Raw HTML passes through: a document is trusted.
+_markdown = MarkdownIt("commonmark", {"breaks": True}).enable("table")
 
 # Always accepted: they feed `class` and `id`, as `.name` and `#name` do.
 _ALWAYS = ("class", "id")

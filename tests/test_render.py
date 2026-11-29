@@ -84,6 +84,10 @@ class RenderTests(SimpleTestCase):
         self.assertIn("<table>", html)
         self.assertInHTML("<td>1</td>", html)
 
+    def test_a_new_line_in_a_paragraph_is_a_line_break(self) -> None:
+        html = spellbook_render("**Effective:** today\n**Updated:** today\n")
+        self.assertIn("today<br />\n<strong>Updated:", html)
+
     def test_a_block_tag_inside_a_code_fence_stays_text(self) -> None:
         html = spellbook_render(f'{FENCE}\n{{~ tile name="A" /~}}\n{FENCE}\n')
         self.assertIn("{~ tile name=&quot;A&quot; /~}", html)

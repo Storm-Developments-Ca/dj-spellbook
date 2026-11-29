@@ -4,13 +4,14 @@
 
 [![CI](https://git.stormdevelopments.ca/official-public/dj-spellbook/actions/workflows/test.yml/badge.svg)](https://git.stormdevelopments.ca/official-public/dj-spellbook/actions)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://git.stormdevelopments.ca/official-public/dj-spellbook/src/branch/main/LICENSE)
-![63 tests](https://img.shields.io/badge/tests-63-blue.svg)
+![64 tests](https://img.shields.io/badge/tests-64-blue.svg)
 ![7 source files](https://img.shields.io/badge/source_files-7-blue.svg)
 ![3 dependencies](https://img.shields.io/badge/dependencies-3-blue.svg)
 
 Renders markdown that contains SpellBlocks into HTML, inside a Django project.
 A SpellBlock is a named block an author writes in the markdown. A Django
-template renders it. The markdown around it renders as CommonMark.
+template renders it. The markdown around it renders as CommonMark,
+with one change: a new line inside a paragraph is a line break.
 
 ```markdown
 ## Before you deploy
