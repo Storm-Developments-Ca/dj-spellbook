@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dj-spellbook"
 version = "0.1.0"
-description = "Renders markdown that contains SpellBlocks into HTML, inside a Django project."
+description = "Render spellbook syntax on Django templates and create custom Spellblocks. Turn complex HTML into simple Markdown anyone can edit."
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.12"

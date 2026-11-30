@@ -1,4 +1,4 @@
-<img src="icon.svg" alt="" width="96" align="right">
+<img src="https://git.stormdevelopments.ca/official-public/dj-spellbook/raw/branch/main/icon.svg" alt="" width="96" align="right">
 
 # dj-spellbook
 
