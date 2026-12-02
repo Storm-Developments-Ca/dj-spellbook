@@ -3,7 +3,7 @@
 # dj-spellbook
 
 [![CI](https://git.stormdevelopments.ca/official-public/dj-spellbook/actions/workflows/test.yml/badge.svg)](https://git.stormdevelopments.ca/official-public/dj-spellbook/actions)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](https://git.stormdevelopments.ca/official-public/dj-spellbook/src/branch/main/LICENSE)
+[![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-blue.svg)](https://git.stormdevelopments.ca/official-public/dj-spellbook/src/branch/main/LICENSE)
 ![64 tests](https://img.shields.io/badge/tests-64-blue.svg)
 ![7 source files](https://img.shields.io/badge/source_files-7-blue.svg)
 ![3 dependencies](https://img.shields.io/badge/dependencies-3-blue.svg)
@@ -219,4 +219,4 @@ It is not built yet. Today dj-spellbook takes one document and returns HTML.
 
 ## Licence
 
-AGPL-3.0. Maintained by [Storm Developments](https://stormdevelopments.ca).
+MPL-2.0. Maintained by [Storm Developments](https://stormdevelopments.ca).
