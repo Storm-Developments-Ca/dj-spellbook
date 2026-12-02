@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dj-spellbook"
-version = "0.1.0"
+version = "0.2.0"
 description = "Render spellbook syntax on Django templates and create custom Spellblocks. Turn complex HTML into simple Markdown anyone can edit."
 readme = "README.md"
 license = "MPL-2.0"
 requires-python = ">=3.12"
-dependencies = ["django>=5.2", "spellbook-engine>=0.1.1,<0.2", "markdown-it-py>=4.0"]
+dependencies = ["django>=5.2", "spellbook-engine>=0.2.0,<0.3", "markdown-it-py>=4.0"]
 keywords = ["django", "markdown", "spellbook", "spellblocks"]
 classifiers = [
     "Framework :: Django",
